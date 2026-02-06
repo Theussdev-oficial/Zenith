@@ -11,6 +11,8 @@ interface AppState {
   transactions: Transaction[];
   budgets: Budget[];
   productivitySessions: ProductivitySession[];
+  pomodoroSessions: any[];
+  memories: any[];
   settings: AppSettings;
   isLoading: boolean;
 }
@@ -35,6 +37,8 @@ const initialState: AppState = {
   transactions: [],
   budgets: [],
   productivitySessions: [],
+  pomodoroSessions: [],
+  memories: [],
   settings: defaultSettings,
   isLoading: true,
 };
@@ -48,6 +52,8 @@ interface AppContextType {
 
 type AppAction =
   | { type: "SET_HABITS"; payload: Habit[] }
+  | { type: "SET_POMODORO_SESSIONS"; payload: any[] }
+  | { type: "SET_MEMORIES"; payload: any[] }
   | { type: "SET_TASKS"; payload: Task[] }
   | { type: "SET_GOALS"; payload: Goal[] }
   | { type: "SET_DIARY_ENTRIES"; payload: DiaryEntry[] }
