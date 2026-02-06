@@ -114,9 +114,8 @@ Podemos atualizar esta Política de Privacidade periodicamente. Notificaremos vo
 
 Se tiver dúvidas sobre esta Política de Privacidade:
 
-**Email**: matheus@lifemanager.app  
-**Endereço**: [Seu Endereço]  
-**Telefone**: [Seu Telefone]
+**Email**: mathz.devs@gmail.com  
+**LinkedIn**: [Matheus Paulo F. Santana](https://www.linkedin.com/in/matheus-paulo-f-santana-70429a366?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app)
 
 ## 13. Conformidade Legal
 

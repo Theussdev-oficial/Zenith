@@ -161,9 +161,8 @@ MIT License - Veja LICENSE.md
 
 **Matheus P. F. Santana**
 
-- Email: matheus@lifemanager.app
-- GitHub: [@matheuspsantana](https://github.com)
-- LinkedIn: [Matheus Santana](https://linkedin.com)
+- Email: mathz.devs@gmail.com
+- LinkedIn: [Matheus Paulo F. Santana](https://www.linkedin.com/in/matheus-paulo-f-santana-70429a366?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app)
 
 ---
 

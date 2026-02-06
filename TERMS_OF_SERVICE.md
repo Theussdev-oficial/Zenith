@@ -178,9 +178,8 @@ Estes Termos de Serviço constituem acordo completo entre você e nós:
 
 Para questões sobre estes Termos de Serviço:
 
-**Email**: matheus@lifemanager.app  
-**Endereço**: [Seu Endereço]  
-**Telefone**: [Seu Telefone]
+**Email**: mathz.devs@gmail.com  
+**LinkedIn**: [Matheus Paulo F. Santana](https://www.linkedin.com/in/matheus-paulo-f-santana-70429a366?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app)
 
 ## 19. Mudanças nos Termos
 

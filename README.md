@@ -296,8 +296,8 @@ MIT License - Veja LICENSE.md para detalhes
 **Matheus P. F. Santana**
 **Aplicativo**: Zenith
 
-- GitHub: [@matheuspsantana](https://github.com)
-- Email: matheus@example.com
+- Email: mathz.devs@gmail.com
+- LinkedIn: [Matheus Paulo F. Santana](https://www.linkedin.com/in/matheus-paulo-f-santana-70429a366?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app)
 
 ## 🤝 Contribuindo
 
