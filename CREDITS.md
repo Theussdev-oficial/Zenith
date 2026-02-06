@@ -1,4 +1,4 @@
-# Créditos - Life Manager App
+# Créditos - Zenith (Life Manager App)
 
 ## 👨‍💻 Desenvolvedor Principal
 
@@ -178,7 +178,7 @@ MIT License - Veja LICENSE.md
 
 **Desenvolvido com ❤️ por Matheus P. F. Santana**
 
-*Life Manager App - Transformando vidas através da tecnologia*
+*Zenith - Transformando vidas através da tecnologia*
 
 ---
 

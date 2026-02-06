@@ -1,4 +1,4 @@
-# Life Manager App
+# Zenith - Life Manager App
 
 Um aplicativo mobile completo para gerenciar todos os aspectos da sua vida: hábitos, tarefas, metas, finanças, diário, notas, técnicas de produtividade e memórias.
 
@@ -294,6 +294,7 @@ MIT License - Veja LICENSE.md para detalhes
 ## 👨‍💻 Desenvolvedor
 
 **Matheus P. F. Santana**
+**Aplicativo**: Zenith
 
 - GitHub: [@matheuspsantana](https://github.com)
 - Email: matheus@example.com
