@@ -1,17 +1,18 @@
 import { Text, View, TouchableOpacity, ScrollView } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
+import { useRouter } from "expo-router";
 
 export default function MoreScreen() {
   const colors = useColors();
+  const router = useRouter();
 
   const menuItems = [
-    { title: "Diário", icon: "📔" },
-    { title: "Financeiro", icon: "💰" },
-    { title: "Notas", icon: "📝" },
-    { title: "Produtividade", icon: "⏱️" },
-    { title: "Life Tricks", icon: "💡" },
-    { title: "Configurações", icon: "⚙️" },
+    { title: "Diário", icon: "📔", route: "/diary" },
+    { title: "Notas", icon: "📝", route: "/notes" },
+    { title: "Produtividade", icon: "⏱️", route: "/productivity" },
+    { title: "Life Tricks", icon: "💡", route: "/lifetricks" },
+    { title: "Configurações", icon: "⚙️", route: "/settings" },
   ];
 
   return (
@@ -26,6 +27,7 @@ export default function MoreScreen() {
           {menuItems.map((item, index) => (
             <TouchableOpacity
               key={index}
+              onPress={() => router.push(item.route as any)}
               className="bg-surface rounded-lg p-4 border border-border flex-row items-center justify-between active:opacity-70"
             >
               <View className="flex-row items-center gap-3 flex-1">
