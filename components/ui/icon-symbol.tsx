@@ -22,6 +22,7 @@ const MAPPING = {
   "list.bullet": "list",
   "target": "flag",
   "ellipsis": "more-horiz",
+  "banknote": "attach-money",
 } as const;
 
 /**
