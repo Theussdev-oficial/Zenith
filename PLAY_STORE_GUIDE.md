@@ -266,6 +266,7 @@ Se seu app for rejeitado:
 
 **Desenvolvedor**: Matheus P. F. Santana  
 **Email**: mathz.devs@gmail.com  
+**GitHub**: [Theussdev-oficial](https://github.com/Theussdev-oficial)  
 **LinkedIn**: [Matheus Paulo F. Santana](https://www.linkedin.com/in/matheus-paulo-f-santana-70429a366?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app)  
 **Última atualização**: 6 de fevereiro de 2026
 
