@@ -1,8 +1,7 @@
-import { Text, View, TouchableOpacity, FlatList } from "react-native";
+import { Text, View, TouchableOpacity, ScrollView } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 import { useAppContext } from "@/lib/app-context";
-import { HabitCard } from "@/components/habit-card";
 import { useState } from "react";
 
 export default function HabitsScreen() {
@@ -24,35 +23,58 @@ export default function HabitsScreen() {
 
   return (
     <ScreenContainer className="p-4">
-      <View className="mb-6">
-        <Text className="text-3xl font-bold text-foreground mb-2">Meus Hábitos</Text>
-        <Text className="text-base text-muted">Acompanhe seu progresso diário</Text>
-      </View>
-
-      <TouchableOpacity className="bg-primary rounded-lg p-4 mb-6 active:opacity-80">
-        <Text className="text-background font-semibold text-center">+ Adicionar Hábito</Text>
-      </TouchableOpacity>
-
-      {habits.length === 0 ? (
-        <View className="flex-1 items-center justify-center">
-          <Text className="text-muted text-center">Nenhum hábito criado ainda</Text>
-          <Text className="text-sm text-muted text-center mt-2">Comece criando seu primeiro hábito!</Text>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View className="mb-6">
+          <Text className="text-4xl font-bold text-foreground">Hábitos</Text>
+          <Text className="text-base text-muted mt-1">Acompanhe seu progresso</Text>
         </View>
-      ) : (
-        <FlatList
-          data={habits}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
-            <HabitCard
-              habit={item}
-              streak={0}
-              isCompleted={completedToday.has(item.id)}
-              onCheckIn={() => handleCheckIn(item.id)}
-            />
-          )}
-          scrollEnabled={false}
-        />
-      )}
+
+        <TouchableOpacity
+          className="rounded-lg p-4 mb-6 active:opacity-80"
+          style={{ backgroundColor: colors.foreground }}
+        >
+          <Text style={{ color: colors.background }} className="font-semibold text-center">
+            + Novo Hábito
+          </Text>
+        </TouchableOpacity>
+
+        {habits.length === 0 ? (
+          <View className="items-center justify-center py-12">
+            <Text className="text-muted text-center">Nenhum hábito criado</Text>
+            <Text className="text-sm text-muted text-center mt-2">Comece adicionando seu primeiro!</Text>
+          </View>
+        ) : (
+          <View className="gap-2">
+            {habits.map((habit) => (
+              <TouchableOpacity
+                key={habit.id}
+                className="bg-surface rounded-lg p-4 border border-border flex-row items-center justify-between active:opacity-70"
+              >
+                <View className="flex-1">
+                  <Text className="text-base font-semibold text-foreground">{habit.title}</Text>
+                  <Text className="text-xs text-muted mt-1">🔥 Sequência: 0 dias</Text>
+                </View>
+
+                <TouchableOpacity
+                  onPress={() => handleCheckIn(habit.id)}
+                  className="w-12 h-12 rounded-lg border-2 items-center justify-center"
+                  style={{
+                    borderColor: colors.border,
+                    backgroundColor: completedToday.has(habit.id) ? colors.foreground : "transparent",
+                  }}
+                >
+                  <Text
+                    className="text-xl font-bold"
+                    style={{ color: completedToday.has(habit.id) ? colors.background : colors.muted }}
+                  >
+                    {completedToday.has(habit.id) ? "✓" : "○"}
+                  </Text>
+                </TouchableOpacity>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+      </ScrollView>
     </ScreenContainer>
   );
 }
