@@ -1,12 +1,26 @@
 import { Text, View, TouchableOpacity, ScrollView } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
-import { useAppContext } from "@/lib/app-context";
 import { useColors } from "@/hooks/use-colors";
+import { useGoals } from "@/hooks/use-goals";
+import { AddGoalModal } from "@/components/add-goal-modal";
+import { useState } from "react";
 
 export default function GoalsScreen() {
   const colors = useColors();
-  const { state } = useAppContext();
-  const goals = state.goals;
+  const { goals, addGoal, deleteGoal, updateProgress } = useGoals();
+  const [modalVisible, setModalVisible] = useState(false);
+
+  const handleAddGoal = (title: string, category: string, targetDate: string) => {
+    addGoal({
+      title,
+      category: (category.toLowerCase() as any) || "personal",
+      targetDate,
+      progress: 0,
+      status: "active",
+      milestones: [],
+      description: "",
+    });
+  };
 
   const activeGoals = goals.filter((g) => g.status === "active");
   const completedGoals = goals.filter((g) => g.status === "completed");
@@ -20,6 +34,7 @@ export default function GoalsScreen() {
         </View>
 
         <TouchableOpacity
+          onPress={() => setModalVisible(true)}
           className="rounded-lg p-4 mb-6 active:opacity-80"
           style={{ backgroundColor: colors.foreground }}
         >
@@ -36,32 +51,52 @@ export default function GoalsScreen() {
         ) : (
           <View className="gap-2">
             {activeGoals.map((goal) => (
-              <TouchableOpacity
+              <View
                 key={goal.id}
-                className="bg-surface rounded-lg p-4 border border-border active:opacity-70"
+                className="bg-surface rounded-lg p-4 border border-border"
               >
                 <View className="flex-row items-start justify-between mb-2">
                   <View className="flex-1">
                     <Text className="text-base font-semibold text-foreground">{goal.title}</Text>
                     <Text className="text-xs text-muted mt-1">{goal.category}</Text>
                   </View>
-                  <Text className="text-2xl font-bold text-foreground">{goal.progress}%</Text>
+                  <TouchableOpacity
+                    onPress={() => deleteGoal(goal.id)}
+                    className="w-6 h-6 items-center justify-center"
+                  >
+                    <Text className="text-lg text-muted">✕</Text>
+                  </TouchableOpacity>
                 </View>
 
-                <View className="bg-border rounded-full h-2 overflow-hidden mb-2">
+                <View className="flex-row items-center justify-between mb-2">
+                  <Text className="text-2xl font-bold text-foreground">{goal.progress}%</Text>
+                  <View className="flex-row gap-1">
+                    <TouchableOpacity
+                      onPress={() => updateProgress(goal.id, goal.progress - 10)}
+                      className="px-2 py-1 rounded border"
+                      style={{ borderColor: colors.border }}
+                    >
+                      <Text className="text-xs text-foreground">-</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => updateProgress(goal.id, goal.progress + 10)}
+                      className="px-2 py-1 rounded border"
+                      style={{ borderColor: colors.border }}
+                    >
+                      <Text className="text-xs text-foreground">+</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+
+                <View className="bg-border rounded-full h-2 overflow-hidden">
                   <View
                     className="bg-foreground h-full"
                     style={{ width: `${goal.progress}%` }}
                   />
                 </View>
 
-                <View className="flex-row justify-between">
-                  <Text className="text-xs text-muted">
-                    {goal.milestones.filter((m) => m.completed).length}/{goal.milestones.length} marcos
-                  </Text>
-                  <Text className="text-xs text-muted">Até {goal.targetDate}</Text>
-                </View>
-              </TouchableOpacity>
+                <Text className="text-xs text-muted mt-2">Até {goal.targetDate}</Text>
+              </View>
             ))}
 
             {completedGoals.length > 0 && (
@@ -70,23 +105,28 @@ export default function GoalsScreen() {
                   Concluídas ({completedGoals.length})
                 </Text>
                 {completedGoals.map((goal) => (
-                  <TouchableOpacity
+                  <View
                     key={goal.id}
-                    className="bg-surface rounded-lg p-4 border border-border active:opacity-70 mb-2"
+                    className="bg-surface rounded-lg p-4 border border-border mb-2 flex-row items-start justify-between"
                   >
-                    <View className="flex-row items-start justify-between">
-                      <View className="flex-1">
-                        <Text className="text-base font-semibold text-foreground line-through">{goal.title}</Text>
-                      </View>
-                      <Text className="text-2xl font-bold text-foreground">100%</Text>
+                    <View className="flex-1">
+                      <Text className="text-base font-semibold text-foreground line-through">{goal.title}</Text>
                     </View>
-                  </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={() => deleteGoal(goal.id)}
+                      className="w-6 h-6 items-center justify-center"
+                    >
+                      <Text className="text-lg text-muted">✕</Text>
+                    </TouchableOpacity>
+                  </View>
                 ))}
               </View>
             )}
           </View>
         )}
       </ScrollView>
+
+      <AddGoalModal visible={modalVisible} onClose={() => setModalVisible(false)} onAdd={handleAddGoal} />
     </ScreenContainer>
   );
 }

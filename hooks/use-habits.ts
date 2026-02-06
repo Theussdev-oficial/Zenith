@@ -1,12 +1,9 @@
 import { useAppContext } from "@/lib/app-context";
-import { Habit, HabitCompletion } from "@/shared/types";
+import { Habit } from "@/shared/types";
 import { generateId } from "@/lib/utils";
 
 export function useHabits() {
-  const { state } = useAppContext();
-
-  const habits = state.habits;
-  const completions = state.habits; // Simplified for now
+  const { state, dispatch } = useAppContext();
 
   const addHabit = (habit: Omit<Habit, "id" | "createdAt" | "updatedAt">) => {
     const newHabit: Habit = {
@@ -15,40 +12,33 @@ export function useHabits() {
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
-    // Dispatch action to add habit
+    dispatch({ type: "SET_HABITS", payload: [...state.habits, newHabit] });
     return newHabit;
   };
 
   const updateHabit = (id: string, updates: Partial<Habit>) => {
-    // Dispatch action to update habit
+    const updated = state.habits.map((h) =>
+      h.id === id ? { ...h, ...updates, updatedAt: Date.now() } : h
+    );
+    dispatch({ type: "SET_HABITS", payload: updated });
   };
 
   const deleteHabit = (id: string) => {
-    // Dispatch action to delete habit
+    dispatch({ type: "SET_HABITS", payload: state.habits.filter((h) => h.id !== id) });
   };
 
-  const checkInHabit = (habitId: string) => {
-    const completion: HabitCompletion = {
-      id: generateId(),
-      habitId,
-      completedDate: new Date().toISOString().split("T")[0],
-      createdAt: Date.now(),
-    };
-    // Dispatch action to add completion
-    return completion;
-  };
-
-  const getHabitStreak = (habitId: string): number => {
-    // Calculate streak based on completions
-    return 0;
+  const toggleHabitActive = (id: string) => {
+    const habit = state.habits.find((h) => h.id === id);
+    if (habit) {
+      updateHabit(id, { isActive: !habit.isActive });
+    }
   };
 
   return {
-    habits,
+    habits: state.habits,
     addHabit,
     updateHabit,
     deleteHabit,
-    checkInHabit,
-    getHabitStreak,
+    toggleHabitActive,
   };
 }
