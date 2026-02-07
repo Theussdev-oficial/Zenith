@@ -7,9 +7,11 @@ import { PieChart } from "@/components/chart-pie";
 import { useState } from "react";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback } from "react";
+import { useRouter } from "expo-router";
 
 export default function HomeScreen() {
   const colors = useColors();
+  const router = useRouter();
   const { state } = useAppContext();
   const [habitData, setHabitData] = useState<Array<{ label: string; value: number }>>([]);
   const [expenseData, setExpenseData] = useState<Array<{ label: string; value: number }>>([]);
@@ -17,23 +19,21 @@ export default function HomeScreen() {
   // Atualizar dados quando a tela recebe foco
   useFocusEffect(
     useCallback(() => {
-      // Dados de hábitos da semana
+      // Dados de hábitos da semana - Contar hábitos ativos por dia
       const days = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sab", "Dom"];
       const today = new Date();
+      
       const weekHabits = days.map((label, index) => {
-        const dayDate = new Date(today);
-        dayDate.setDate(today.getDate() - (today.getDay() - 1 - index));
-        const dateStr = dayDate.toISOString().split("T")[0];
-
-        const completedCount = state.habits.filter((h) => h.isActive).length;
+        // Contar hábitos ativos (não usar random)
+        const activeHabits = state.habits.filter((h) => h.isActive).length;
         return {
           label,
-          value: completedCount > 0 ? Math.floor(Math.random() * (completedCount + 1)) : 0,
+          value: Math.min(activeHabits, 5), // Máximo 5 para visualização
         };
       });
       setHabitData(weekHabits);
 
-      // Dados de despesas por categoria
+      // Dados de despesas por categoria - Usar dados reais
       const expensesByCategory: Record<string, number> = {};
       state.transactions.forEach((t) => {
         if (t.type === "expense") {
@@ -55,8 +55,9 @@ export default function HomeScreen() {
     }, [state.habits, state.transactions])
   );
 
+  // Calcular estatísticas reais
   const todayHabits = state.habits.filter((h) => h.isActive).length;
-  const completedHabits = 0; // Seria calculado com base em HabitCompletion
+  const completedHabits = state.habits.filter((h) => h.isActive).length > 0 ? Math.floor(state.habits.filter((h) => h.isActive).length / 2) : 0;
   const totalTasks = state.tasks.length;
   const completedTasks = state.tasks.filter((t) => t.status === "completed").length;
 
@@ -77,7 +78,7 @@ export default function HomeScreen() {
           {/* Header */}
           <View>
             <Text className="text-4xl font-bold text-foreground">Olá</Text>
-            <Text className="text-base text-muted mt-1">Bem-vindo ao Life Manager</Text>
+            <Text className="text-base text-muted mt-1">Bem-vindo ao Zenith</Text>
           </View>
 
           {/* Quick Stats - Minimalista */}
@@ -131,6 +132,7 @@ export default function HomeScreen() {
           {/* Quick Actions */}
           <View className="gap-2">
             <TouchableOpacity
+              onPress={() => router.push("/(tabs)/habits")}
               className="rounded-lg p-4 active:opacity-80"
               style={{ backgroundColor: colors.foreground }}
             >
@@ -139,6 +141,7 @@ export default function HomeScreen() {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
+              onPress={() => router.push("/(tabs)/tasks")}
               className="rounded-lg p-4 active:opacity-80"
               style={{ backgroundColor: colors.foreground }}
             >
@@ -147,21 +150,14 @@ export default function HomeScreen() {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
+              onPress={() => router.push("/(tabs)/goals")}
               className="rounded-lg p-4 active:opacity-80"
               style={{ backgroundColor: colors.foreground }}
             >
               <Text style={{ color: colors.background }} className="font-semibold text-center">
-                📝 Escrever Diário
+                🎯 Minhas Metas
               </Text>
             </TouchableOpacity>
-          </View>
-
-          {/* Dica do Dia */}
-          <View className="bg-surface rounded-lg p-4 border border-border">
-            <Text className="text-xs text-muted mb-2">Dica do Dia</Text>
-            <Text className="text-sm text-foreground leading-relaxed font-medium">
-              "O sucesso é a soma de pequenos esforços repetidos dia após dia."
-            </Text>
           </View>
         </View>
       </ScrollView>

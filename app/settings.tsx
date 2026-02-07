@@ -1,17 +1,18 @@
-import { Text, View, TouchableOpacity, ScrollView, Switch, Alert } from "react-native";
+import { ScrollView, Text, View, TouchableOpacity, Switch, Alert } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
 import { useColors } from "@/hooks/use-colors";
 import { useRouter } from "expo-router";
 import { useState, useEffect } from "react";
 import { useAppContext } from "@/lib/app-context";
+import { useThemeContext } from "@/lib/theme-provider";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function SettingsScreen() {
   const colors = useColors();
   const router = useRouter();
   const { state, dispatch } = useAppContext();
+  const { colorScheme, setColorScheme } = useThemeContext();
   const [notifications, setNotifications] = useState(state.settings.notificationsEnabled);
-  const [darkMode, setDarkMode] = useState(state.settings.theme === "dark");
   const [dailyReminder, setDailyReminder] = useState(state.settings.dailyReminder);
 
   const handleNotificationsChange = (value: boolean) => {
@@ -26,12 +27,13 @@ export default function SettingsScreen() {
   };
 
   const handleDarkModeChange = (value: boolean) => {
-    setDarkMode(value);
+    const newTheme = value ? "dark" : "light";
+    setColorScheme(newTheme);
     dispatch({
       type: "SET_SETTINGS",
       payload: {
         ...state.settings,
-        theme: value ? "dark" : "light",
+        theme: newTheme,
       },
     } as any);
   };
@@ -58,7 +60,32 @@ export default function SettingsScreen() {
           onPress: async () => {
             try {
               await AsyncStorage.clear();
-              dispatch({ type: "LOAD_ALL_DATA", payload: undefined } as any);
+              dispatch({ 
+                type: "LOAD_ALL_DATA", 
+                payload: {
+                  habits: [],
+                  tasks: [],
+                  goals: [],
+                  diaryEntries: [],
+                  notes: [],
+                  transactions: [],
+                  budgets: [],
+                  productivitySessions: [],
+                  pomodoroSessions: [],
+                  memories: [],
+                  settings: {
+                    theme: "auto",
+                    currency: "BRL",
+                    language: "pt-BR",
+                    notificationsEnabled: true,
+                    dailyReminder: true,
+                    reminderTime: "09:00",
+                    autoBackup: true,
+                    backupFrequency: "weekly",
+                  },
+                  isLoading: false,
+                }
+              } as any);
               Alert.alert("Sucesso", "Todos os dados foram limpos!");
               router.back();
             } catch (error) {
@@ -96,10 +123,10 @@ export default function SettingsScreen() {
               <View className="flex-row items-center justify-between">
                 <Text className="text-sm text-foreground">Modo Escuro</Text>
                 <Switch
-                  value={darkMode}
+                  value={colorScheme === "dark"}
                   onValueChange={handleDarkModeChange}
-                  trackColor={{ false: colors.border, true: colors.foreground }}
-                  thumbColor={darkMode ? colors.background : colors.muted}
+                  trackColor={{ false: colors.border, true: colors.primary }}
+                  thumbColor={colorScheme === "dark" ? colors.primary : colors.border}
                 />
               </View>
             </View>
@@ -114,8 +141,8 @@ export default function SettingsScreen() {
                 <Switch
                   value={notifications}
                   onValueChange={handleNotificationsChange}
-                  trackColor={{ false: colors.border, true: colors.foreground }}
-                  thumbColor={notifications ? colors.background : colors.muted}
+                  trackColor={{ false: colors.border, true: colors.primary }}
+                  thumbColor={notifications ? colors.primary : colors.border}
                 />
               </View>
               <View className="flex-row items-center justify-between">
@@ -123,76 +150,45 @@ export default function SettingsScreen() {
                 <Switch
                   value={dailyReminder}
                   onValueChange={handleDailyReminderChange}
-                  trackColor={{ false: colors.border, true: colors.foreground }}
-                  thumbColor={dailyReminder ? colors.background : colors.muted}
-                  disabled={!notifications}
+                  trackColor={{ false: colors.border, true: colors.primary }}
+                  thumbColor={dailyReminder ? colors.primary : colors.border}
                 />
-              </View>
-              {dailyReminder && (
-                <View className="mt-2 p-2 rounded bg-surface border border-border">
-                  <Text className="text-xs text-muted">
-                    ⏰ Horário do Lembrete: {state.settings.reminderTime}
-                  </Text>
-                </View>
-              )}
-            </View>
-          </View>
-
-          {/* Preferências */}
-          <View className="bg-surface rounded-lg p-4 border border-border">
-            <Text className="text-base font-semibold text-foreground mb-4">⚙️ Preferências</Text>
-            <View className="gap-2">
-              <View className="flex-row justify-between items-center">
-                <Text className="text-sm text-foreground">Moeda</Text>
-                <Text className="text-sm font-semibold text-foreground">{state.settings.currency}</Text>
-              </View>
-              <View className="flex-row justify-between items-center">
-                <Text className="text-sm text-foreground">Idioma</Text>
-                <Text className="text-sm font-semibold text-foreground">Português (BR)</Text>
-              </View>
-              <View className="flex-row justify-between items-center">
-                <Text className="text-sm text-foreground">Backup Automático</Text>
-                <Text className="text-sm font-semibold text-foreground">
-                  {state.settings.autoBackup ? "Ativado" : "Desativado"}
-                </Text>
               </View>
             </View>
           </View>
 
           {/* Sobre */}
           <View className="bg-surface rounded-lg p-4 border border-border">
-            <Text className="text-base font-semibold text-foreground mb-3">ℹ️ Sobre</Text>
+            <Text className="text-base font-semibold text-foreground mb-4">ℹ️ Sobre</Text>
             <View className="gap-2">
               <View className="flex-row justify-between">
-                <Text className="text-sm text-muted">Aplicativo</Text>
-                <Text className="text-sm font-semibold text-foreground">Life Manager</Text>
-              </View>
-              <View className="flex-row justify-between">
                 <Text className="text-sm text-muted">Versão</Text>
-                <Text className="text-sm font-semibold text-foreground">1.0.0</Text>
+                <Text className="text-sm text-foreground font-semibold">1.0.0</Text>
               </View>
               <View className="flex-row justify-between">
-                <Text className="text-sm text-muted">Desenvolvido por</Text>
-                <Text className="text-sm font-semibold text-foreground">Manus</Text>
+                <Text className="text-sm text-muted">Desenvolvedor</Text>
+                <Text className="text-sm text-foreground font-semibold">Matheus P. F. Santana</Text>
+              </View>
+              <View className="flex-row justify-between mt-2">
+                <TouchableOpacity className="flex-1 bg-foreground rounded-lg py-2 mr-2 items-center">
+                  <Text className="text-sm font-semibold text-background">GitHub</Text>
+                </TouchableOpacity>
+                <TouchableOpacity className="flex-1 bg-foreground rounded-lg py-2 ml-2 items-center">
+                  <Text className="text-sm font-semibold text-background">LinkedIn</Text>
+                </TouchableOpacity>
               </View>
             </View>
           </View>
 
           {/* Dados */}
-          <View className="bg-surface rounded-lg p-4 border border-border mb-6">
-            <Text className="text-base font-semibold text-foreground mb-3">🗑️ Dados</Text>
+          <View className="bg-surface rounded-lg p-4 border border-border">
+            <Text className="text-base font-semibold text-foreground mb-4">💾 Dados</Text>
             <TouchableOpacity
               onPress={handleClearData}
-              className="p-3 rounded-lg border active:opacity-80"
-              style={{ borderColor: colors.error, backgroundColor: `${colors.error}15` }}
+              className="bg-error rounded-lg py-3 items-center"
             >
-              <Text style={{ color: colors.error }} className="font-semibold text-center text-sm">
-                Limpar Todos os Dados
-              </Text>
+              <Text className="text-sm font-semibold text-background">Limpar Todos os Dados</Text>
             </TouchableOpacity>
-            <Text className="text-xs text-muted mt-2 text-center">
-              ⚠️ Esta ação não pode ser desfeita
-            </Text>
           </View>
         </View>
       </ScrollView>

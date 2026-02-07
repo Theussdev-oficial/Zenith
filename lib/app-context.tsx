@@ -83,6 +83,10 @@ function appReducer(state: AppState, action: AppAction): AppState {
       return { ...state, budgets: action.payload };
     case "SET_PRODUCTIVITY_SESSIONS":
       return { ...state, productivitySessions: action.payload };
+    case "SET_POMODORO_SESSIONS":
+      return { ...state, pomodoroSessions: action.payload };
+    case "SET_MEMORIES":
+      return { ...state, memories: action.payload };
     case "SET_SETTINGS":
       return { ...state, settings: action.payload };
     case "SET_LOADING":
@@ -112,6 +116,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         transactions: state.transactions,
         budgets: state.budgets,
         productivitySessions: state.productivitySessions,
+        pomodoroSessions: state.pomodoroSessions,
+        memories: state.memories,
         settings: state.settings,
       };
 
@@ -138,6 +144,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
             transactions: parsedData.transactions || [],
             budgets: parsedData.budgets || [],
             productivitySessions: parsedData.productivitySessions || [],
+            pomodoroSessions: parsedData.pomodoroSessions || [],
+            memories: parsedData.memories || [],
             settings: parsedData.settings || defaultSettings,
             isLoading: false,
           },
@@ -176,7 +184,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         clearTimeout(saveTimeoutRef.current);
       }
     };
-  }, [state.habits, state.tasks, state.goals, state.diaryEntries, state.notes, state.transactions, state.budgets, state.productivitySessions, state.settings]);
+  }, [state.habits, state.tasks, state.goals, state.diaryEntries, state.notes, state.transactions, state.budgets, state.productivitySessions, state.pomodoroSessions, state.memories, state.settings]);
 
   return (
     <AppContext.Provider value={{ state, dispatch, saveData, loadData }}>

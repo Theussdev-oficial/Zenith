@@ -273,10 +273,8 @@ class SDKServer {
       throw ForbiddenError("User not found");
     }
 
-    await db.upsertUser({
-      openId: user.openId,
-      lastSignedIn: signedInAt,
-    });
+    // User already authenticated, just return
+    // No need to update lastSignedIn here as it was already updated above
 
     return user;
   }
