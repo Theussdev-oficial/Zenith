@@ -1,6 +1,6 @@
 import { COOKIE_NAME, ONE_YEAR_MS } from "../../shared/const.js";
 import type { Express, Request, Response } from "express";
-import { getUserByOpenId, upsertUser } from "../db";
+import { db } from "../db";
 import { getSessionCookieOptions } from "./cookies";
 import { sdk } from "./sdk";
 
@@ -21,14 +21,14 @@ async function syncUser(userInfo: {
   }
 
   const lastSignedIn = new Date();
-  await upsertUser({
+  await db.upsertUser({
     openId: userInfo.openId,
     name: userInfo.name || null,
     email: userInfo.email ?? null,
     loginMethod: userInfo.loginMethod ?? userInfo.platform ?? null,
     lastSignedIn,
   });
-  const saved = await getUserByOpenId(userInfo.openId);
+  const saved = await db.getUserByOpenId(userInfo.openId);
   return (
     saved ?? {
       openId: userInfo.openId,
@@ -42,7 +42,7 @@ async function syncUser(userInfo: {
 
 function buildUserResponse(
   user:
-    | Awaited<ReturnType<typeof getUserByOpenId>>
+    | Awaited<ReturnType<typeof db.getUserByOpenId>>
     | {
         openId: string;
         name?: string | null;
