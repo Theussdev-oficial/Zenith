@@ -30,3 +30,33 @@
 - [ ] Testar sincronização com banco
 - [ ] Testar autenticação
 - [ ] Testar todas as abas
+
+## Fase 5: Conectar tRPC ao Banco de Dados Supabase
+- [ ] Implementar queries tRPC para usuários (login/signup)
+- [ ] Implementar queries tRPC para hábitos (CRUD)
+- [ ] Implementar queries tRPC para tarefas (CRUD)
+- [ ] Implementar queries tRPC para metas (CRUD)
+- [ ] Implementar queries tRPC para finanças (CRUD)
+- [ ] Implementar queries tRPC para diário (CRUD)
+- [ ] Implementar queries tRPC para notas (CRUD)
+- [ ] Implementar queries tRPC para memórias (CRUD)
+- [ ] Implementar queries tRPC para pomodoro (CRUD)
+- [ ] Implementar queries tRPC para orçamentos (CRUD)
+- [ ] Conectar hooks useApi ao tRPC
+
+## Fase 6: Sincronização em Tempo Real
+- [ ] Configurar Supabase Realtime para hábitos
+- [ ] Configurar Supabase Realtime para tarefas
+- [ ] Configurar Supabase Realtime para finanças
+- [ ] Implementar listeners para atualizações em tempo real
+- [ ] Atualizar UI automaticamente quando dados mudam
+
+## Fase 7: Notificações Push
+- [ ] Configurar expo-notifications
+- [ ] Implementar lembretes diários para hábitos
+- [ ] Implementar alertas de tarefas vencidas
+- [ ] Implementar agendamento de notificações
+- [ ] Testar notificações em iOS e Android
+
+## Fase 8: GitHub
+- [ ] Enviar projeto para GitHub
