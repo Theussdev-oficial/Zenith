@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getDb } from "../db";
 import { habits, habitLogs, type InsertHabit } from "../../drizzle/schema";
 import { eq, and } from "drizzle-orm";
+import { emitRealtimeUpdate, REALTIME_CHANNELS, REALTIME_EVENTS } from "../_core/realtime";
 
 export const habitsRouter = router({
   list: protectedProcedure.query(async ({ ctx }) => {
@@ -39,7 +40,15 @@ export const habitsRouter = router({
           color: input.color || "#3B82F6",
         };
         const result = await db.insert(habits).values(newHabit);
-        return { success: true, id: (result as any).insertId };
+        const habitId = (result as any).insertId;
+        
+        // Emit real-time update
+        emitRealtimeUpdate(REALTIME_CHANNELS.HABITS, REALTIME_EVENTS.CREATE, {
+          id: habitId,
+          ...newHabit,
+        });
+        
+        return { success: true, id: habitId };
       } catch (error) {
         console.error("Error creating habit:", error);
         throw new Error("Failed to create habit");
@@ -63,6 +72,13 @@ export const habitsRouter = router({
           .update(habits)
           .set(updateData)
           .where(and(eq(habits.id, id), eq(habits.userId, ctx.user.id)));
+        
+        // Emit real-time update
+        emitRealtimeUpdate(REALTIME_CHANNELS.HABITS, REALTIME_EVENTS.UPDATE, {
+          id,
+          ...updateData,
+        });
+        
         return { success: true };
       } catch (error) {
         console.error("Error updating habit:", error);
@@ -79,6 +95,12 @@ export const habitsRouter = router({
         await db
           .delete(habits)
           .where(and(eq(habits.id, input.id), eq(habits.userId, ctx.user.id)));
+        
+        // Emit real-time update
+        emitRealtimeUpdate(REALTIME_CHANNELS.HABITS, REALTIME_EVENTS.DELETE, {
+          id: input.id,
+        });
+        
         return { success: true };
       } catch (error) {
         console.error("Error deleting habit:", error);
