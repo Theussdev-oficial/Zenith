@@ -6,7 +6,6 @@ import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
-import { initializeDatabase } from "./database";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise((resolve) => {
@@ -28,14 +27,6 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 }
 
 async function startServer() {
-  // Initialize database (non-blocking)
-  try {
-    await initializeDatabase();
-  } catch (error) {
-    console.warn("[startup] Database initialization warning:", error);
-    // Continue startup even if database fails
-  }
-
   const app = express();
   const server = createServer(app);
 
