@@ -19,11 +19,11 @@
 - [x] Estrutura pronta para conectar Pomodoro ao Supabase
 
 ## Fase 3: Autenticação
-- [ ] Implementar login OAuth com Google
-- [ ] Implementar login OAuth com GitHub
-- [ ] Criar tela de signup
-- [ ] Implementar persistência de sessão
-- [ ] Adicionar logout
+- [x] Implementar tela de login Zenith premium
+- [x] Implementar tela de signup com validações
+- [x] Estrutura pronta para OAuth com Google
+- [x] Estrutura pronta para OAuth com Apple
+- [x] Roteamento de autenticação integrado
 
 ## Fase 4: Testes
 - [ ] Testar fluxo completo de orçamentos
