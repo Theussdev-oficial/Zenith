@@ -1,132 +1,131 @@
-import { Text, View, TouchableOpacity, ScrollView } from "react-native";
+import React, { useState } from "react";
+import { View, Text, TouchableOpacity, FlatList, Modal, TextInput, ActivityIndicator } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
+import { useGoals } from "@/hooks/use-api";
 import { useColors } from "@/hooks/use-colors";
-import { useGoals } from "@/hooks/use-goals";
-import { AddGoalModal } from "@/components/add-goal-modal";
-import { useState } from "react";
 
 export default function GoalsScreen() {
   const colors = useColors();
-  const { goals, addGoal, deleteGoal, updateProgress } = useGoals();
-  const [modalVisible, setModalVisible] = useState(false);
+  const { goals, isLoading, create, update, delete: deleteItem } = useGoals();
+  const [showModal, setShowModal] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [formData, setFormData] = useState({ title: "", description: "", targetDate: "", category: "personal" as "health" | "finance" | "career" | "personal" | "wellness" | "education" });
 
-  const handleAddGoal = (title: string, category: string, targetDate: string) => {
-    addGoal({
-      title,
-      category: (category.toLowerCase() as any) || "personal",
-      targetDate,
-      progress: 0,
-      status: "active",
-      milestones: [],
-      description: "",
-    });
+  const handleSave = async () => {
+    try {
+      if (editingId) {
+        await update({ id: editingId, ...formData });
+      } else {
+        await create(formData);
+      }
+      setFormData({ title: "", description: "", targetDate: "", category: "personal" as "health" | "finance" | "career" | "personal" | "wellness" | "education" });
+      setEditingId(null);
+      setShowModal(false);
+    } catch (error) {
+      console.error("Error saving:", error);
+    }
   };
 
-  const activeGoals = goals.filter((g) => g.status === "active");
-  const completedGoals = goals.filter((g) => g.status === "completed");
+  const handleEdit = (item: any) => {
+    setFormData(item);
+    setEditingId(item.id);
+    setShowModal(true);
+  };
+
+  const handleDelete = async (id: number) => {
+    try {
+      await deleteItem({ id });
+    } catch (error) {
+      console.error("Error deleting:", error);
+    }
+  };
+
+  const renderItem = ({ item }: { item: any }) => (
+    <View className="bg-surface rounded-lg p-4 mb-3 border border-border">
+      <View className="flex-row justify-between items-start">
+        <View className="flex-1">
+          <Text className="text-lg font-semibold text-foreground">{item.title || item.description}</Text>
+        </View>
+        <View className="flex-row gap-2">
+          <TouchableOpacity onPress={() => handleEdit(item)}>
+            <Text className="text-primary text-sm font-semibold">Editar</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => handleDelete(item.id)}>
+            <Text className="text-error text-sm font-semibold">Deletar</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+  );
 
   return (
-    <ScreenContainer className="p-4">
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View className="mb-6">
-          <Text className="text-4xl font-bold text-foreground">Metas</Text>
-          <Text className="text-base text-muted mt-1">Acompanhe seus objetivos</Text>
+    <ScreenContainer className="flex-1 bg-background">
+      <View className="flex-1">
+        <View className="px-4 pt-4 pb-3 border-b border-border">
+          <View className="flex-row justify-between items-center">
+            <Text className="text-2xl font-bold text-foreground">Metas</Text>
+            <TouchableOpacity
+              onPress={() => {
+                setFormData({ title: "", description: "", targetDate: "", category: "personal" as "health" | "finance" | "career" | "personal" | "wellness" | "education" });
+                setEditingId(null);
+                setShowModal(true);
+              }}
+              className="px-4 py-2 bg-primary rounded-lg"
+            >
+              <Text className="text-sm font-semibold text-background">+ Novo</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
-        <TouchableOpacity
-          onPress={() => setModalVisible(true)}
-          className="rounded-lg p-4 mb-6 active:opacity-80"
-          style={{ backgroundColor: colors.foreground }}
-        >
-          <Text style={{ color: colors.background }} className="font-semibold text-center">
-            + Nova Meta
-          </Text>
-        </TouchableOpacity>
-
-        {goals.length === 0 ? (
-          <View className="items-center justify-center py-12">
-            <Text className="text-muted text-center">Nenhuma meta criada</Text>
-            <Text className="text-sm text-muted text-center mt-2">Defina suas metas e acompanhe o progresso!</Text>
+        {isLoading ? (
+          <View className="flex-1 justify-center items-center">
+            <ActivityIndicator size="large" color={colors.primary} />
+          </View>
+        ) : goals.length === 0 ? (
+          <View className="flex-1 justify-center items-center px-4">
+            <Text className="text-lg text-muted text-center">Nenhum item criado</Text>
           </View>
         ) : (
-          <View className="gap-2">
-            {activeGoals.map((goal) => (
-              <View
-                key={goal.id}
-                className="bg-surface rounded-lg p-4 border border-border"
-              >
-                <View className="flex-row items-start justify-between mb-2">
-                  <View className="flex-1">
-                    <Text className="text-base font-semibold text-foreground">{goal.title}</Text>
-                    <Text className="text-xs text-muted mt-1">{goal.category}</Text>
-                  </View>
-                  <TouchableOpacity
-                    onPress={() => deleteGoal(goal.id)}
-                    className="w-6 h-6 items-center justify-center"
-                  >
-                    <Text className="text-lg text-muted">✕</Text>
-                  </TouchableOpacity>
-                </View>
-
-                <View className="flex-row items-center justify-between mb-2">
-                  <Text className="text-2xl font-bold text-foreground">{goal.progress}%</Text>
-                  <View className="flex-row gap-1">
-                    <TouchableOpacity
-                      onPress={() => updateProgress(goal.id, goal.progress - 10)}
-                      className="px-2 py-1 rounded border"
-                      style={{ borderColor: colors.border }}
-                    >
-                      <Text className="text-xs text-foreground">-</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() => updateProgress(goal.id, goal.progress + 10)}
-                      className="px-2 py-1 rounded border"
-                      style={{ borderColor: colors.border }}
-                    >
-                      <Text className="text-xs text-foreground">+</Text>
-                    </TouchableOpacity>
-                  </View>
-                </View>
-
-                <View className="bg-border rounded-full h-2 overflow-hidden">
-                  <View
-                    className="bg-foreground h-full"
-                    style={{ width: `${goal.progress}%` }}
-                  />
-                </View>
-
-                <Text className="text-xs text-muted mt-2">Até {goal.targetDate}</Text>
-              </View>
-            ))}
-
-            {completedGoals.length > 0 && (
-              <View className="mt-6">
-                <Text className="text-sm font-semibold text-muted mb-3">
-                  Concluídas ({completedGoals.length})
-                </Text>
-                {completedGoals.map((goal) => (
-                  <View
-                    key={goal.id}
-                    className="bg-surface rounded-lg p-4 border border-border mb-2 flex-row items-start justify-between"
-                  >
-                    <View className="flex-1">
-                      <Text className="text-base font-semibold text-foreground line-through">{goal.title}</Text>
-                    </View>
-                    <TouchableOpacity
-                      onPress={() => deleteGoal(goal.id)}
-                      className="w-6 h-6 items-center justify-center"
-                    >
-                      <Text className="text-lg text-muted">✕</Text>
-                    </TouchableOpacity>
-                  </View>
-                ))}
-              </View>
-            )}
-          </View>
+          <FlatList
+            data={goals}
+            renderItem={renderItem}
+            keyExtractor={(item) => item.id.toString()}
+            contentContainerStyle={{ padding: 16 }}
+          />
         )}
-      </ScrollView>
+      </View>
 
-      <AddGoalModal visible={modalVisible} onClose={() => setModalVisible(false)} onAdd={handleAddGoal} />
+      <Modal visible={showModal} transparent animationType="slide">
+        <View className="flex-1 bg-black/50 justify-end">
+          <View className="bg-background rounded-t-2xl p-6 gap-4">
+            <View className="flex-row justify-between items-center mb-4">
+              <Text className="text-xl font-bold text-foreground">
+                {editingId ? "Editar" : "Novo"}
+              </Text>
+              <TouchableOpacity onPress={() => setShowModal(false)}>
+                <Text className="text-2xl text-muted">×</Text>
+              </TouchableOpacity>
+            </View>
+
+            <View className="flex-row gap-3 mt-4">
+              <TouchableOpacity
+                onPress={() => setShowModal(false)}
+                className="flex-1 py-3 bg-surface rounded-lg border border-border"
+              >
+                <Text className="text-center font-semibold text-foreground">Cancelar</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleSave}
+                className="flex-1 py-3 bg-primary rounded-lg"
+              >
+                <Text className="text-center font-semibold text-background">
+                  {editingId ? "Atualizar" : "Criar"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </ScreenContainer>
   );
 }

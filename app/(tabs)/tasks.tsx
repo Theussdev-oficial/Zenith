@@ -1,152 +1,131 @@
-import { Text, View, TouchableOpacity, ScrollView } from "react-native";
+import React, { useState } from "react";
+import { View, Text, TouchableOpacity, FlatList, Modal, TextInput, ActivityIndicator } from "react-native";
 import { ScreenContainer } from "@/components/screen-container";
+import { useTasks } from "@/hooks/use-api";
 import { useColors } from "@/hooks/use-colors";
-import { useTasks } from "@/hooks/use-tasks";
-import { AddTaskModal } from "@/components/add-task-modal";
-import { useState } from "react";
 
 export default function TasksScreen() {
   const colors = useColors();
-  const { tasks, addTask, deleteTask, toggleTaskStatus } = useTasks();
-  const [modalVisible, setModalVisible] = useState(false);
+  const { tasks, isLoading, create, update, delete: deleteItem } = useTasks();
+  const [showModal, setShowModal] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [formData, setFormData] = useState({ title: "", priority: "medium" as "low" | "medium" | "high", status: "pending" as "completed" | "pending" | "in_progress", description: "", dueDate: "", category: "" });
 
-  const handleAddTask = (title: string, description: string, priority: string) => {
-    addTask({
-      title,
-      description,
-      priority: priority as "low" | "medium" | "high",
-      status: "pending",
-      dueDate: "",
-      tags: [],
-      isRecurring: false,
-    });
+  const handleSave = async () => {
+    try {
+      if (editingId) {
+        await update({ id: editingId, ...formData });
+      } else {
+        await create(formData);
+      }
+      setFormData({ title: "", priority: "medium" as "low" | "medium" | "high", status: "pending" as "completed" | "pending" | "in_progress", description: "", dueDate: "", category: "" });
+      setEditingId(null);
+      setShowModal(false);
+    } catch (error) {
+      console.error("Error saving:", error);
+    }
   };
 
-  const todayTasks = tasks.filter((t) => t.status !== "completed");
-  const completedTasks = tasks.filter((t) => t.status === "completed");
+  const handleEdit = (item: any) => {
+    setFormData(item);
+    setEditingId(item.id);
+    setShowModal(true);
+  };
+
+  const handleDelete = async (id: number) => {
+    try {
+      await deleteItem({ id });
+    } catch (error) {
+      console.error("Error deleting:", error);
+    }
+  };
+
+  const renderItem = ({ item }: { item: any }) => (
+    <View className="bg-surface rounded-lg p-4 mb-3 border border-border">
+      <View className="flex-row justify-between items-start">
+        <View className="flex-1">
+          <Text className="text-lg font-semibold text-foreground">{item.title || item.description}</Text>
+        </View>
+        <View className="flex-row gap-2">
+          <TouchableOpacity onPress={() => handleEdit(item)}>
+            <Text className="text-primary text-sm font-semibold">Editar</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => handleDelete(item.id)}>
+            <Text className="text-error text-sm font-semibold">Deletar</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+  );
 
   return (
-    <ScreenContainer className="p-4">
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View className="mb-6">
-          <Text className="text-4xl font-bold text-foreground">Tarefas</Text>
-          <Text className="text-base text-muted mt-1">Organize suas atividades</Text>
+    <ScreenContainer className="flex-1 bg-background">
+      <View className="flex-1">
+        <View className="px-4 pt-4 pb-3 border-b border-border">
+          <View className="flex-row justify-between items-center">
+            <Text className="text-2xl font-bold text-foreground">Tarefas</Text>
+            <TouchableOpacity
+              onPress={() => {
+                setFormData({ title: "", priority: "medium" as "low" | "medium" | "high", status: "pending" as "completed" | "pending" | "in_progress", description: "", dueDate: "", category: "" });
+                setEditingId(null);
+                setShowModal(true);
+              }}
+              className="px-4 py-2 bg-primary rounded-lg"
+            >
+              <Text className="text-sm font-semibold text-background">+ Novo</Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
-        <TouchableOpacity
-          onPress={() => setModalVisible(true)}
-          className="rounded-lg p-4 mb-6 active:opacity-80"
-          style={{ backgroundColor: colors.foreground }}
-        >
-          <Text style={{ color: colors.background }} className="font-semibold text-center">
-            + Nova Tarefa
-          </Text>
-        </TouchableOpacity>
-
-        {tasks.length === 0 ? (
-          <View className="items-center justify-center py-12">
-            <Text className="text-muted text-center">Nenhuma tarefa criada</Text>
-            <Text className="text-sm text-muted text-center mt-2">Comece adicionando suas tarefas!</Text>
+        {isLoading ? (
+          <View className="flex-1 justify-center items-center">
+            <ActivityIndicator size="large" color={colors.primary} />
+          </View>
+        ) : tasks.length === 0 ? (
+          <View className="flex-1 justify-center items-center px-4">
+            <Text className="text-lg text-muted text-center">Nenhum item criado</Text>
           </View>
         ) : (
-          <View className="gap-2">
-            {todayTasks.map((task) => (
-              <TouchableOpacity
-                key={task.id}
-                className="bg-surface rounded-lg p-4 border border-border flex-row items-start gap-3 active:opacity-70"
-              >
-                <TouchableOpacity
-                  onPress={() => toggleTaskStatus(task.id)}
-                  className="w-6 h-6 rounded border-2 items-center justify-center flex-shrink-0 mt-1"
-                  style={{ borderColor: colors.border }}
-                >
-                  <Text className="text-sm font-bold" style={{ color: colors.muted }}>
-                    ○
-                  </Text>
-                </TouchableOpacity>
-
-                <View className="flex-1">
-                  <Text className="text-base font-semibold text-foreground">{task.title}</Text>
-                  {task.description && (
-                    <Text className="text-sm text-muted mt-1">{task.description}</Text>
-                  )}
-                  <View className="flex-row gap-2 mt-2">
-                    <View
-                      className="px-2 py-1 rounded text-xs font-semibold"
-                      style={{
-                        backgroundColor:
-                          task.priority === "high"
-                            ? colors.error
-                            : task.priority === "medium"
-                              ? colors.warning
-                              : colors.border,
-                      }}
-                    >
-                      <Text
-                        style={{
-                          color:
-                            task.priority === "high" ? colors.background : colors.foreground,
-                        }}
-                      >
-                        {task.priority === "high" ? "Alta" : task.priority === "medium" ? "Média" : "Baixa"}
-                      </Text>
-                    </View>
-                  </View>
-                </View>
-
-                <TouchableOpacity
-                  onPress={() => deleteTask(task.id)}
-                  className="w-6 h-6 items-center justify-center"
-                >
-                  <Text className="text-lg text-muted">✕</Text>
-                </TouchableOpacity>
-              </TouchableOpacity>
-            ))}
-
-            {completedTasks.length > 0 && (
-              <View className="mt-6">
-                <Text className="text-sm font-semibold text-muted mb-3">
-                  Concluídas ({completedTasks.length})
-                </Text>
-                {completedTasks.map((task) => (
-                  <TouchableOpacity
-                    key={task.id}
-                    className="bg-surface rounded-lg p-4 border border-border flex-row items-start gap-3 active:opacity-70 mb-2"
-                  >
-                    <TouchableOpacity
-                      onPress={() => toggleTaskStatus(task.id)}
-                      className="w-6 h-6 rounded border-2 items-center justify-center flex-shrink-0 mt-1"
-                      style={{ backgroundColor: colors.foreground, borderColor: colors.foreground }}
-                    >
-                      <Text className="text-xs font-bold" style={{ color: colors.background }}>
-                        ✓
-                      </Text>
-                    </TouchableOpacity>
-
-                    <View className="flex-1">
-                      <Text
-                        className="text-base font-semibold line-through"
-                        style={{ color: colors.muted }}
-                      >
-                        {task.title}
-                      </Text>
-                    </View>
-
-                    <TouchableOpacity
-                      onPress={() => deleteTask(task.id)}
-                      className="w-6 h-6 items-center justify-center"
-                    >
-                      <Text className="text-lg text-muted">✕</Text>
-                    </TouchableOpacity>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-          </View>
+          <FlatList
+            data={tasks}
+            renderItem={renderItem}
+            keyExtractor={(item) => item.id.toString()}
+            contentContainerStyle={{ padding: 16 }}
+          />
         )}
-      </ScrollView>
+      </View>
 
-      <AddTaskModal visible={modalVisible} onClose={() => setModalVisible(false)} onAdd={handleAddTask} />
+      <Modal visible={showModal} transparent animationType="slide">
+        <View className="flex-1 bg-black/50 justify-end">
+          <View className="bg-background rounded-t-2xl p-6 gap-4">
+            <View className="flex-row justify-between items-center mb-4">
+              <Text className="text-xl font-bold text-foreground">
+                {editingId ? "Editar" : "Novo"}
+              </Text>
+              <TouchableOpacity onPress={() => setShowModal(false)}>
+                <Text className="text-2xl text-muted">×</Text>
+              </TouchableOpacity>
+            </View>
+
+            <View className="flex-row gap-3 mt-4">
+              <TouchableOpacity
+                onPress={() => setShowModal(false)}
+                className="flex-1 py-3 bg-surface rounded-lg border border-border"
+              >
+                <Text className="text-center font-semibold text-foreground">Cancelar</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={handleSave}
+                className="flex-1 py-3 bg-primary rounded-lg"
+              >
+                <Text className="text-center font-semibold text-background">
+                  {editingId ? "Atualizar" : "Criar"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </ScreenContainer>
   );
 }
