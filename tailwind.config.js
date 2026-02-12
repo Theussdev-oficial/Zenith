@@ -15,13 +15,26 @@ const tailwindColors = Object.fromEntries(
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: "class",
-  // Scan all component and app files for Tailwind classes
   content: ["./app/**/*.{js,ts,tsx}", "./components/**/*.{js,ts,tsx}", "./lib/**/*.{js,ts,tsx}", "./hooks/**/*.{js,ts,tsx}"],
 
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
-      colors: tailwindColors,
+      colors: {
+        ...tailwindColors,
+        zenith: {
+          bg: '#050505',
+          surface: '#121212',
+          border: 'rgba(255, 255, 255, 0.08)',
+          secondary: '#888888',
+          accent: '#E0E0E0',
+        }
+      },
+      fontFamily: {
+        archivo: ['Archivo'],
+        inter: ['Inter'],
+        mono: ['JetBrains Mono'],
+      },
     },
   },
   plugins: [

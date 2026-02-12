@@ -1,10 +1,6 @@
 import React, { useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity, Modal, TextInput } from "react-native";
-import Animated, { FadeInDown, FadeInUp } from "react-native-reanimated";
 import { ScreenContainer } from "@/components/screen-container";
-import { PremiumCard } from "@/components/premium-card";
-import { useColors } from "@/hooks/use-colors";
-import * as Haptics from "expo-haptics";
 
 interface Habit {
   id: number;
@@ -20,7 +16,6 @@ const MOCK_HABITS: Habit[] = [
 ];
 
 export default function HabitsScreen() {
-  const colors = useColors();
   const [habits, setHabits] = useState<Habit[]>(MOCK_HABITS);
   const [showModal, setShowModal] = useState(false);
   const [newHabit, setNewHabit] = useState("");
@@ -30,75 +25,80 @@ export default function HabitsScreen() {
     setHabits([...habits, { id: Date.now(), name: newHabit, streak: 0, completed: false }]);
     setNewHabit("");
     setShowModal(false);
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
   };
 
   const toggleHabit = (id: number) => {
     setHabits(habits.map(h => h.id === id ? { ...h, completed: !h.completed, streak: !h.completed ? h.streak + 1 : Math.max(0, h.streak - 1) } : h));
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
   };
 
   const completedCount = habits.filter(h => h.completed).length;
   const completionRate = habits.length > 0 ? Math.round((completedCount / habits.length) * 100) : 0;
 
   return (
-    <ScreenContainer className="flex-1 bg-background">
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: 100 }}>
-        {/* Header */}
-        <Animated.View entering={FadeInDown.delay(100)} className="px-6 pt-12 pb-8">
-          <Text className="text-xs text-muted uppercase tracking-widest">Hábitos</Text>
-          <Text className="text-4xl font-black text-foreground mt-2">Gerencie seus{"\n"}hábitos.</Text>
-        </Animated.View>
+    <ScreenContainer className="flex-1 bg-zenith-bg">
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: 120 }}>
+        
+        {/* Header Editorial */}
+        <View className="px-6 pt-12 pb-8">
+          <Text className="text-zenith-secondary uppercase tracking-widest text-xs font-inter mb-2">
+            Hábitos
+          </Text>
+          <Text className="text-white text-4xl font-archivo leading-tight">
+            Gerencie seus{"\n"}hábitos.
+          </Text>
+        </View>
 
-        {/* Stats */}
-        <View className="px-6 gap-4 pb-8">
-          <PremiumCard animated delay={150}>
+        {/* Content */}
+        <View className="px-6 gap-4">
+          
+          {/* Stats Card */}
+          <View className="w-full bg-zenith-surface border border-zenith-border rounded-3xl p-6">
             <View className="flex-row justify-between items-center">
               <View>
-                <Text className="text-xs text-muted uppercase tracking-widest mb-2">Taxa de Conclusão</Text>
-                <Text className="text-3xl font-mono font-bold text-foreground">{completionRate}%</Text>
+                <Text className="text-zenith-secondary uppercase tracking-widest text-xs mb-2">
+                  Taxa de Conclusão
+                </Text>
+                <Text className="text-white text-2xl font-mono font-bold">{completionRate}%</Text>
               </View>
-              <View
-                className="w-16 h-16 rounded-full items-center justify-center"
-                style={{ backgroundColor: colors.border }}
-              >
-                <Text className="text-2xl font-bold text-foreground">{completedCount}/{habits.length}</Text>
+              <View className="w-16 h-16 rounded-full items-center justify-center bg-zenith-border">
+                <Text className="text-white text-lg font-mono font-bold">{completedCount}/{habits.length}</Text>
               </View>
             </View>
-          </PremiumCard>
+          </View>
 
           {/* Habits List */}
           <View className="gap-3">
-            {habits.map((habit, index) => (
-              <Animated.View key={habit.id} entering={FadeInUp.delay(200 + index * 50)}>
-                <PremiumCard onPress={() => toggleHabit(habit.id)}>
-                  <View className="flex-row items-center justify-between">
-                    <View className="flex-1">
-                      <Text className="text-foreground font-semibold">{habit.name}</Text>
-                      <Text className="text-xs text-muted mt-1">Sequência: {habit.streak} dias</Text>
-                    </View>
-                    <View
-                      className="w-8 h-8 rounded-full items-center justify-center border-2"
-                      style={{
-                        borderColor: habit.completed ? colors.primary : colors.border,
-                        backgroundColor: habit.completed ? colors.primary : "transparent",
-                      }}
-                    >
-                      {habit.completed && <Text className="text-background font-bold">✓</Text>}
-                    </View>
+            {habits.map((habit) => (
+              <TouchableOpacity
+                key={habit.id}
+                onPress={() => toggleHabit(habit.id)}
+                className="bg-zenith-surface border border-zenith-border rounded-2xl p-4"
+              >
+                <View className="flex-row items-center justify-between">
+                  <View className="flex-1">
+                    <Text className="text-white font-inter font-semibold">{habit.name}</Text>
+                    <Text className="text-zenith-secondary text-xs mt-1">Sequência: {habit.streak} dias</Text>
                   </View>
-                </PremiumCard>
-              </Animated.View>
+                  <View
+                    className="w-8 h-8 rounded-full items-center justify-center border-2"
+                    style={{
+                      borderColor: habit.completed ? "#E0E0E0" : "rgba(255, 255, 255, 0.08)",
+                      backgroundColor: habit.completed ? "#E0E0E0" : "transparent",
+                    }}
+                  >
+                    {habit.completed && <Text className="text-zenith-bg font-bold text-xs">✓</Text>}
+                  </View>
+                </View>
+              </TouchableOpacity>
             ))}
           </View>
 
           {/* Add Button */}
           <TouchableOpacity
             onPress={() => setShowModal(true)}
-            className="rounded-2xl py-4 items-center border"
-            style={{ borderColor: colors.border }}
+            className="rounded-2xl py-4 items-center border border-zenith-border"
           >
-            <Text className="text-foreground font-semibold">+ Novo Hábito</Text>
+            <Text className="text-white font-inter font-semibold">+ Novo Hábito</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -106,41 +106,39 @@ export default function HabitsScreen() {
       {/* Modal */}
       <Modal visible={showModal} transparent animationType="slide">
         <View className="flex-1 bg-black/50 justify-end">
-          <Animated.View entering={FadeInUp} className="bg-surface rounded-t-3xl p-6 gap-4" style={{ borderTopColor: colors.border, borderTopWidth: 1 }}>
+          <View className="bg-zenith-surface rounded-t-3xl p-6 gap-4 border-t border-zenith-border">
             <View className="flex-row justify-between items-center mb-2">
-              <Text className="text-2xl font-black text-foreground">Novo Hábito</Text>
+              <Text className="text-2xl font-archivo text-white">Novo Hábito</Text>
               <TouchableOpacity onPress={() => setShowModal(false)}>
-                <Text className="text-2xl text-muted">×</Text>
+                <Text className="text-2xl text-zenith-secondary">×</Text>
               </TouchableOpacity>
             </View>
 
             <TextInput
               placeholder="Nome do hábito"
-              placeholderTextColor={colors.muted}
+              placeholderTextColor="#888888"
               value={newHabit}
               onChangeText={setNewHabit}
-              className="border rounded-2xl px-4 py-3 text-foreground"
-              style={{ borderColor: colors.border }}
+              className="border border-zenith-border rounded-2xl px-4 py-3 text-white"
             />
 
             <View className="flex-row gap-3">
               <TouchableOpacity
                 onPress={() => setShowModal(false)}
-                className="flex-1 border rounded-2xl py-3 items-center"
-                style={{ borderColor: colors.border }}
+                className="flex-1 border border-zenith-border rounded-2xl py-3 items-center"
               >
-                <Text className="text-foreground font-semibold">Cancelar</Text>
+                <Text className="text-white font-inter font-semibold">Cancelar</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
                 onPress={handleAddHabit}
                 className="flex-1 rounded-2xl py-3 items-center"
-                style={{ backgroundColor: colors.primary }}
+                style={{ backgroundColor: "#E0E0E0" }}
               >
-                <Text className="text-background font-semibold">Criar</Text>
+                <Text className="text-zenith-bg font-inter font-semibold">Criar</Text>
               </TouchableOpacity>
             </View>
-          </Animated.View>
+          </View>
         </View>
       </Modal>
     </ScreenContainer>
