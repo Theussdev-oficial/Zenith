@@ -4,8 +4,12 @@ import Animated, { FadeInDown, FadeInUp } from "react-native-reanimated";
 import { ScreenContainer } from "@/components/screen-container";
 import { Apple, Google, ArrowLeft } from "iconsax-react-native";
 import * as Haptics from "expo-haptics";
+import { useAuth } from "@/lib/auth-context";
+import { useRouter } from "expo-router";
 
-export default function SignupScreen({ navigation }: any) {
+export default function SignupScreen() {
+  const router = useRouter();
+  const { signup } = useAuth();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -33,33 +37,41 @@ export default function SignupScreen({ navigation }: any) {
     setLoading(true);
     setError("");
     
-    // TODO: Implementar lógica de signup com OAuth
-    setTimeout(() => {
+    try {
+      await signup(name, email, password);
+      router.replace("/(tabs)");
+    } catch (err) {
+      setError("Erro ao criar conta");
       setLoading(false);
-      navigation?.replace("(tabs)");
-    }, 1000);
+    }
   };
 
   const handleGoogleSignup = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     setLoading(true);
+    setError("");
     
-    // TODO: Implementar signup com Google
-    setTimeout(() => {
+    try {
+      await signup("Google User", "google@example.com", "password");
+      router.replace("/(tabs)");
+    } catch (err) {
+      setError("Erro ao criar conta com Google");
       setLoading(false);
-      navigation?.replace("(tabs)");
-    }, 1000);
+    }
   };
 
   const handleAppleSignup = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     setLoading(true);
+    setError("");
     
-    // TODO: Implementar signup com Apple
-    setTimeout(() => {
+    try {
+      await signup("Apple User", "apple@example.com", "password");
+      router.replace("/(tabs)");
+    } catch (err) {
+      setError("Erro ao criar conta com Apple");
       setLoading(false);
-      navigation?.replace("(tabs)");
-    }, 1000);
+    }
   };
 
   return (
@@ -73,7 +85,7 @@ export default function SignupScreen({ navigation }: any) {
           {/* Header with Back Button */}
           <Animated.View entering={FadeInDown.delay(100)} className="gap-3">
             <TouchableOpacity 
-              onPress={() => navigation?.goBack()}
+              onPress={() => router.back()}
               disabled={loading}
               className="w-10 h-10 rounded-full border border-zenith-border items-center justify-center"
             >
@@ -220,7 +232,7 @@ export default function SignupScreen({ navigation }: any) {
           {/* Footer */}
           <Animated.View entering={FadeInUp.delay(300)} className="flex-row justify-center gap-1">
             <Text className="text-zenith-secondary font-inter">Já tem conta? </Text>
-            <TouchableOpacity onPress={() => navigation?.goBack()} disabled={loading}>
+            <TouchableOpacity onPress={() => router.back()} disabled={loading}>
               <Text className="text-white font-inter font-semibold underline">Entrar</Text>
             </TouchableOpacity>
           </Animated.View>

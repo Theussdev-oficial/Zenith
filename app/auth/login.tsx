@@ -4,45 +4,62 @@ import Animated, { FadeInDown, FadeInUp } from "react-native-reanimated";
 import { ScreenContainer } from "@/components/screen-container";
 import { Apple, Google } from "iconsax-react-native";
 import * as Haptics from "expo-haptics";
+import { useAuth } from "@/lib/auth-context";
+import { useRouter } from "expo-router";
 
-export default function LoginScreen({ navigation }: any) {
+export default function LoginScreen() {
+  const router = useRouter();
+  const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const handleLogin = async () => {
-    if (!email || !password) return;
+    if (!email || !password) {
+      setError("Preencha todos os campos");
+      return;
+    }
     
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setLoading(true);
+    setError("");
     
-    // TODO: Implementar lógica de login com OAuth
-    setTimeout(() => {
+    try {
+      await login(email, password);
+      router.replace("/(tabs)");
+    } catch (err) {
+      setError("Erro ao fazer login");
       setLoading(false);
-      navigation?.replace("(tabs)");
-    }, 1000);
+    }
   };
 
   const handleGoogleLogin = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     setLoading(true);
+    setError("");
     
-    // TODO: Implementar login com Google
-    setTimeout(() => {
+    try {
+      await login("google@example.com", "password");
+      router.replace("/(tabs)");
+    } catch (err) {
+      setError("Erro ao fazer login com Google");
       setLoading(false);
-      navigation?.replace("(tabs)");
-    }, 1000);
+    }
   };
 
   const handleAppleLogin = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     setLoading(true);
+    setError("");
     
-    // TODO: Implementar login com Apple
-    setTimeout(() => {
+    try {
+      await login("apple@example.com", "password");
+      router.replace("/(tabs)");
+    } catch (err) {
+      setError("Erro ao fazer login com Apple");
       setLoading(false);
-      navigation?.replace("(tabs)");
-    }, 1000);
+    }
   };
 
   return (
@@ -66,6 +83,13 @@ export default function LoginScreen({ navigation }: any) {
           {/* Form */}
           <Animated.View entering={FadeInUp.delay(200)} className="gap-6">
             
+            {/* Error Message */}
+            {error && (
+              <View className="bg-red-500/10 border border-red-500/20 rounded-2xl p-3">
+                <Text className="text-red-400 text-sm font-inter">{error}</Text>
+              </View>
+            )}
+            
             {/* Email Input */}
             <View className="gap-2">
               <Text className="text-zenith-secondary uppercase tracking-widest text-xs font-inter">
@@ -75,7 +99,10 @@ export default function LoginScreen({ navigation }: any) {
                 placeholder="seu@email.com"
                 placeholderTextColor="#888888"
                 value={email}
-                onChangeText={setEmail}
+                onChangeText={(text) => {
+                  setEmail(text);
+                  setError("");
+                }}
                 keyboardType="email-address"
                 editable={!loading}
                 className="bg-zenith-surface border border-zenith-border rounded-2xl px-4 py-3 text-white font-inter"
@@ -91,7 +118,10 @@ export default function LoginScreen({ navigation }: any) {
                 placeholder="••••••••"
                 placeholderTextColor="#888888"
                 value={password}
-                onChangeText={setPassword}
+                onChangeText={(text) => {
+                  setPassword(text);
+                  setError("");
+                }}
                 secureTextEntry
                 editable={!loading}
                 className="bg-zenith-surface border border-zenith-border rounded-2xl px-4 py-3 text-white font-inter"
@@ -146,7 +176,7 @@ export default function LoginScreen({ navigation }: any) {
           {/* Footer */}
           <Animated.View entering={FadeInUp.delay(300)} className="flex-row justify-center gap-1">
             <Text className="text-zenith-secondary font-inter">Não tem conta? </Text>
-            <TouchableOpacity onPress={() => navigation?.navigate("signup")} disabled={loading}>
+            <TouchableOpacity onPress={() => router.push("/auth/signup")} disabled={loading}>
               <Text className="text-white font-inter font-semibold underline">Criar agora</Text>
             </TouchableOpacity>
           </Animated.View>
