@@ -2973,3 +2973,185 @@
 [2026-02-12T16:09:50.528Z] [0] 11:09:50 AM [tsx] change in ./server/routers/habits.ts Restarting...
 [2026-02-12T16:09:54.458Z] [0] c[OAuth] Initialized with baseURL: https://api.manus.im
 [2026-02-12T16:09:54.851Z] [0] [api] server listening on port 3000
+[2026-02-12T16:10:32.956Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:10:32.960Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:10:32.965Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:10:34.569Z] [1] λ Bundled 1604ms node_modules/expo-router/node/render.js (1 module)
+[2026-02-12T16:10:36.231Z] [1] λ  WARN  Route "./hooks/use-budgets.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.232Z] [1] λ  WARN  Route "./hooks/use-diary.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.232Z] [1] λ  WARN  Route "./hooks/use-goals.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.233Z] [1] λ  WARN  Route "./hooks/use-habits.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.234Z] [1] λ  WARN  Route "./hooks/use-memories.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.234Z] [1] λ  WARN  Route "./hooks/use-notes.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.237Z] [1] λ  WARN  [expo-notifications] Listening to push token changes is not yet fully supported on web. Adding a listener will have no effect.
+[2026-02-12T16:10:36.240Z] [1] λ  WARN  Route "./hooks/use-notifications.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.241Z] [1] λ  WARN  Route "./hooks/use-pomodoro.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.241Z] [1] λ  WARN  Route "./hooks/use-realtime.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.242Z] [1] λ  WARN  Route "./hooks/use-tasks.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.242Z] [1] λ  WARN  Route "./hooks/use-transactions.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:10:36.265Z] [1] λ  LOG  { colorScheme: 'light', setColorScheme: [Function (anonymous)] } {
+[2026-02-12T16:10:36.266Z] [1]   '--color-primary': '#E0E0E0',
+[2026-02-12T16:10:36.266Z] [1]   '--color-background': '#FFFFFF',
+[2026-02-12T16:10:36.267Z] [1]   '--color-surface': '#F5F5F5',
+[2026-02-12T16:10:36.267Z] [1]   '--color-foreground': '#11181C',
+[2026-02-12T16:10:36.267Z] [1]   '--color-muted': '#687076',
+[2026-02-12T16:10:36.268Z] [1]   '--color-border': '#E5E7EB',
+[2026-02-12T16:10:36.268Z] [1]   '--color-success': '#22C55E',
+[2026-02-12T16:10:36.268Z] [1]   '--color-warning': '#F59E0B',
+[2026-02-12T16:10:36.269Z] [1]   '--color-error': '#EF4444'
+[2026-02-12T16:10:36.269Z] [1] }
+[2026-02-12T16:10:36.309Z] [1] λ  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[2026-02-12T16:10:36.360Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:10:36.661Z] [1] Web Bundled 3696ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:10:37.719Z] [1] Web Bundled 962ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:10:38.791Z] [1]  LOG  [web] Logs will appear in the browser console
+[2026-02-12T16:11:00.831Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:11:00.835Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:11:00.837Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:11:01.005Z] [1] λ Bundled 57ms node_modules/expo-router/node/render.js (1 module)
+[2026-02-12T16:11:02.337Z] [1] λ  WARN  Route "./hooks/use-budgets.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.340Z] [1] λ  WARN  Route "./hooks/use-diary.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.340Z] [1] λ  WARN  Route "./hooks/use-goals.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.341Z] [1] λ  WARN  Route "./hooks/use-habits.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.342Z] [1] λ  WARN  Route "./hooks/use-memories.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.343Z] [1] λ  WARN  Route "./hooks/use-notes.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.349Z] [1] λ  WARN  [expo-notifications] Listening to push token changes is not yet fully supported on web. Adding a listener will have no effect.
+[2026-02-12T16:11:02.356Z] [1] λ  WARN  Route "./hooks/use-notifications.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.357Z] [1] λ  WARN  Route "./hooks/use-pomodoro.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.358Z] [1] λ  WARN  Route "./hooks/use-realtime.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.359Z] [1] λ  WARN  Route "./hooks/use-tasks.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.360Z] [1] λ  WARN  Route "./hooks/use-transactions.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:02.398Z] [1] λ  LOG  { colorScheme: 'light', setColorScheme: [Function (anonymous)] } {
+[2026-02-12T16:11:02.399Z] [1]   '--color-primary': '#E0E0E0',
+[2026-02-12T16:11:02.400Z] [1]   '--color-background': '#FFFFFF',
+[2026-02-12T16:11:02.400Z] [1]   '--color-surface': '#F5F5F5',
+[2026-02-12T16:11:02.401Z] [1]   '--color-foreground': '#11181C',
+[2026-02-12T16:11:02.401Z] [1]   '--color-muted': '#687076',
+[2026-02-12T16:11:02.402Z] [1]   '--color-border': '#E5E7EB',
+[2026-02-12T16:11:02.402Z] [1]   '--color-success': '#22C55E',
+[2026-02-12T16:11:02.403Z] [1]   '--color-warning': '#F59E0B',
+[2026-02-12T16:11:02.403Z] [1]   '--color-error': '#EF4444'
+[2026-02-12T16:11:02.403Z] [1] }
+[2026-02-12T16:11:02.515Z] [1] λ  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[2026-02-12T16:11:02.758Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:11:02.777Z] [1] Web Bundled 1940ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:11:03.512Z] [1] Web Bundled 259ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:11:04.611Z] [1]  LOG  [web] Logs will appear in the browser console
+[2026-02-12T16:11:15.287Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:11:15.289Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:11:15.292Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:11:15.344Z] [1] λ Bundling failed 51ms node_modules/expo-router/node/render.js (1 module)
+[2026-02-12T16:11:15.421Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:11:15.425Z] [1] Web Bundling failed 86ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:11:15.426Z] [1]
+[2026-02-12T16:11:15.426Z] [1] Metro error: SyntaxError: /home/ubuntu/life-manager-app/app/hooks/use-budgets.ts: Unexpected token, expected "," (21:50)
+[2026-02-12T16:11:15.427Z] [1]
+[2026-02-12T16:11:15.427Z] [1] [0m [90m 19 |[39m   [36mconst[39m createMutation [33m=[39m useMutation({
+[2026-02-12T16:11:15.428Z] [1]  [90m 20 |[39m     mutationFn[33m:[39m (data[33m:[39m any) [33m=>[39m ((trpc[33m.[39mbudgets[33m.[39mcreate [36mas[39m any)[33m.[39mmutate(data)[33m,[39m
+[2026-02-12T16:11:15.428Z] [1] [31m[1m>[22m[39m[90m 21 |[39m     onSuccess[33m:[39m () [33m=>[39m queryClient[33m.[39minvalidateQueries({ queryKey[33m:[39m [[32m"budgets"[39m] })[33m,[39m
+[2026-02-12T16:11:15.429Z] [1]  [90m    |[39m                                                   [31m[1m^[22m[39m
+[2026-02-12T16:11:15.429Z] [1]  [90m 22 |[39m   })[33m;[39m
+[2026-02-12T16:11:15.430Z] [1]  [90m 23 |[39m
+[2026-02-12T16:11:15.430Z] [1]  [90m 24 |[39m   [36mconst[39m updateMutation [33m=[39m useMutation({[0m
+[2026-02-12T16:11:15.431Z] [1]
+[2026-02-12T16:11:15.432Z] [1] Call Stack
+[2026-02-12T16:11:15.432Z] [1]   <unknown> (app/hooks/use-budgets.ts:21:51)
+[2026-02-12T16:11:18.928Z] [1] Web node_modules/expo-router/_error.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 72.3% (271/320)
+[2026-02-12T16:11:21.164Z] [1] Web Bundled 5712ms node_modules/expo-router/_error.js (398 modules)
+[2026-02-12T16:11:22.261Z] [1]  LOG  [web] Logs will appear in the browser console
+[2026-02-12T16:11:34.557Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:11:34.568Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:11:34.568Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:11:34.714Z] [1] λ Bundled 153ms node_modules/expo-router/node/render.js (1 module)
+[2026-02-12T16:11:36.785Z] [1] λ  WARN  Route "./hooks/use-budgets.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.791Z] [1] λ  WARN  Route "./hooks/use-diary.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.792Z] [1] λ  WARN  Route "./hooks/use-goals.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.792Z] [1] λ  WARN  Route "./hooks/use-habits.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.793Z] [1] λ  WARN  Route "./hooks/use-memories.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.793Z] [1] λ  WARN  Route "./hooks/use-notes.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.793Z] [1] λ  WARN  [expo-notifications] Listening to push token changes is not yet fully supported on web. Adding a listener will have no effect.
+[2026-02-12T16:11:36.794Z] [1] λ  WARN  Route "./hooks/use-notifications.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.795Z] [1] λ  WARN  Route "./hooks/use-pomodoro.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.795Z] [1] λ  WARN  Route "./hooks/use-realtime.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.796Z] [1] λ  WARN  Route "./hooks/use-tasks.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.799Z] [1] λ  WARN  Route "./hooks/use-transactions.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:36.823Z] [1] λ  LOG  { colorScheme: 'light', setColorScheme: [Function (anonymous)] } {
+[2026-02-12T16:11:36.824Z] [1]   '--color-primary': '#E0E0E0',
+[2026-02-12T16:11:36.824Z] [1]   '--color-background': '#FFFFFF',
+[2026-02-12T16:11:36.825Z] [1]   '--color-surface': '#F5F5F5',
+[2026-02-12T16:11:36.825Z] [1]   '--color-foreground': '#11181C',
+[2026-02-12T16:11:36.825Z] [1]   '--color-muted': '#687076',
+[2026-02-12T16:11:36.826Z] [1]   '--color-border': '#E5E7EB',
+[2026-02-12T16:11:36.826Z] [1]   '--color-success': '#22C55E',
+[2026-02-12T16:11:36.827Z] [1]   '--color-warning': '#F59E0B',
+[2026-02-12T16:11:36.827Z] [1]   '--color-error': '#EF4444'
+[2026-02-12T16:11:36.827Z] [1] }
+[2026-02-12T16:11:36.877Z] [1] λ  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[2026-02-12T16:11:36.931Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:11:36.934Z] [1] Web Bundled 2376ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:11:37.392Z] [1] Web Bundled 180ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:11:39.052Z] [1]  LOG  [web] Logs will appear in the browser console
+[2026-02-12T16:11:48.982Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:11:48.988Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:11:48.991Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:11:49.150Z] [1] λ Bundled 54ms node_modules/expo-router/node/render.js (1 module)
+[2026-02-12T16:11:49.963Z] [1] λ  WARN  Route "./hooks/use-budgets.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.966Z] [1] λ  WARN  Route "./hooks/use-diary.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.967Z] [1] λ  WARN  Route "./hooks/use-goals.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.968Z] [1] λ  WARN  Route "./hooks/use-habits.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.968Z] [1] λ  WARN  Route "./hooks/use-memories.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.969Z] [1] λ  WARN  Route "./hooks/use-notes.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.969Z] [1] λ  WARN  [expo-notifications] Listening to push token changes is not yet fully supported on web. Adding a listener will have no effect.
+[2026-02-12T16:11:49.970Z] [1] λ  WARN  Route "./hooks/use-notifications.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.970Z] [1] λ  WARN  Route "./hooks/use-pomodoro.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.971Z] [1] λ  WARN  Route "./hooks/use-realtime.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.971Z] [1] λ  WARN  Route "./hooks/use-tasks.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.972Z] [1] λ  WARN  Route "./hooks/use-transactions.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:11:49.985Z] [1] λ  LOG  { colorScheme: 'light', setColorScheme: [Function (anonymous)] } {
+[2026-02-12T16:11:49.986Z] [1]   '--color-primary': '#E0E0E0',
+[2026-02-12T16:11:49.987Z] [1]   '--color-background': '#FFFFFF',
+[2026-02-12T16:11:49.987Z] [1]   '--color-surface': '#F5F5F5',
+[2026-02-12T16:11:49.987Z] [1]   '--color-foreground': '#11181C',
+[2026-02-12T16:11:49.988Z] [1]   '--color-muted': '#687076',
+[2026-02-12T16:11:49.988Z] [1]   '--color-border': '#E5E7EB',
+[2026-02-12T16:11:49.989Z] [1]   '--color-success': '#22C55E',
+[2026-02-12T16:11:49.989Z] [1]   '--color-warning': '#F59E0B',
+[2026-02-12T16:11:49.989Z] [1]   '--color-error': '#EF4444'
+[2026-02-12T16:11:49.990Z] [1] }
+[2026-02-12T16:11:50.009Z] [1] λ  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[2026-02-12T16:11:50.038Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:11:50.041Z] [1] Web Bundled 1050ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:11:51.247Z] [1] Web Bundled 137ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:11:52.851Z] [1]  LOG  [web] Logs will appear in the browser console
+[2026-02-12T16:12:05.465Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:12:05.467Z] [1] EXPO_USE_METRO_WORKSPACE_ROOT is enabled by default, use EXPO_NO_METRO_WORKSPACE_ROOT instead to disable.
+[2026-02-12T16:12:05.469Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:12:05.670Z] [1] λ Bundled 98ms node_modules/expo-router/node/render.js (1 module)
+[2026-02-12T16:12:06.464Z] [1] λ  WARN  Route "./hooks/use-budgets.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.465Z] [1] λ  WARN  Route "./hooks/use-diary.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.466Z] [1] λ  WARN  Route "./hooks/use-goals.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.466Z] [1] λ  WARN  Route "./hooks/use-habits.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.467Z] [1] λ  WARN  Route "./hooks/use-memories.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.467Z] [1] λ  WARN  Route "./hooks/use-notes.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.468Z] [1] λ  WARN  [expo-notifications] Listening to push token changes is not yet fully supported on web. Adding a listener will have no effect.
+[2026-02-12T16:12:06.469Z] [1] λ  WARN  Route "./hooks/use-notifications.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.469Z] [1] λ  WARN  Route "./hooks/use-pomodoro.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.470Z] [1] λ  WARN  Route "./hooks/use-realtime.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.471Z] [1] λ  WARN  Route "./hooks/use-tasks.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.471Z] [1] λ  WARN  Route "./hooks/use-transactions.ts" is missing the required default export. Ensure a React component is exported as default.
+[2026-02-12T16:12:06.490Z] [1] λ  LOG  { colorScheme: 'light', setColorScheme: [Function (anonymous)] } {
+[2026-02-12T16:12:06.491Z] [1]   '--color-primary': '#E0E0E0',
+[2026-02-12T16:12:06.492Z] [1]   '--color-background': '#FFFFFF',
+[2026-02-12T16:12:06.492Z] [1]   '--color-surface': '#F5F5F5',
+[2026-02-12T16:12:06.492Z] [1]   '--color-foreground': '#11181C',
+[2026-02-12T16:12:06.493Z] [1]   '--color-muted': '#687076',
+[2026-02-12T16:12:06.493Z] [1]   '--color-border': '#E5E7EB',
+[2026-02-12T16:12:06.494Z] [1]   '--color-success': '#22C55E',
+[2026-02-12T16:12:06.494Z] [1]   '--color-warning': '#F59E0B',
+[2026-02-12T16:12:06.494Z] [1]   '--color-error': '#EF4444'
+[2026-02-12T16:12:06.495Z] [1] }
+[2026-02-12T16:12:06.517Z] [1] λ  WARN  props.pointerEvents is deprecated. Use style.pointerEvents
+[2026-02-12T16:12:06.545Z] [1] Web node_modules/expo-router/entry.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+[2026-02-12T16:12:06.573Z] [1] Web Bundled 1104ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:12:07.193Z] [1] Web Bundled 435ms node_modules/expo-router/entry.js (1 module)
+[2026-02-12T16:12:08.101Z] [1]  LOG  [web] Logs will appear in the browser console
