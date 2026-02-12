@@ -1,7 +1,8 @@
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Platform, Text, View } from "react-native";
+import { Platform } from "react-native";
 import { BlurView } from "expo-blur";
+import { Home, Heart, Briefcase, Wallet, BookSaved, Notepad, Clock, Star, MoneyRecive } from "iconsax-react-native";
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
@@ -43,21 +44,63 @@ export default function TabLayout() {
         name="index"
         options={{
           title: "Home",
-          tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>●</Text>,
+          tabBarIcon: ({ color }) => <Home size={24} color={color} />,
         }}
       />
       <Tabs.Screen
         name="habits"
         options={{
           title: "Hábitos",
-          tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>◆</Text>,
+          tabBarIcon: ({ color }) => <Heart size={24} color={color} />,
         }}
       />
       <Tabs.Screen
         name="tasks"
         options={{
           title: "Tarefas",
-          tabBarIcon: ({ color }) => <Text style={{ fontSize: 20, color }}>■</Text>,
+          tabBarIcon: ({ color }) => <Briefcase size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="finances"
+        options={{
+          title: "Finanças",
+          tabBarIcon: ({ color }) => <Wallet size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="diary"
+        options={{
+          title: "Diário",
+          tabBarIcon: ({ color }) => <BookSaved size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="notes"
+        options={{
+          title: "Notas",
+          tabBarIcon: ({ color }) => <Notepad size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="pomodoro"
+        options={{
+          title: "Pomodoro",
+          tabBarIcon: ({ color }) => <Clock size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="memories"
+        options={{
+          title: "Memórias",
+          tabBarIcon: ({ color }) => <Star size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="budgets"
+        options={{
+          title: "Orçamentos",
+          tabBarIcon: ({ color }) => <MoneyRecive size={24} color={color} />,
         }}
       />
     </Tabs>
