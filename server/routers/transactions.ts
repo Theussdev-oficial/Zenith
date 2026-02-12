@@ -11,7 +11,7 @@ export const transactionsRouter = router({
     .input(
       z.object({
         type: z.enum(["income", "expense"]),
-        amount: z.number(),
+        amount: z.string(),
         category: z.string(),
         description: z.string(),
         date: z.string(),
@@ -27,7 +27,7 @@ export const transactionsRouter = router({
       z.object({
         id: z.number(),
         type: z.enum(["income", "expense"]).optional(),
-        amount: z.number().optional(),
+        amount: z.string().optional(),
         category: z.string().optional(),
         description: z.string().optional(),
       })

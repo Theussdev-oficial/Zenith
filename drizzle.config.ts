@@ -1,15 +1,16 @@
 import { defineConfig } from "drizzle-kit";
 
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) {
-  throw new Error("DATABASE_URL is required to run drizzle commands");
-}
+// DATABASE_URL will be provided by environment
+const connectionString = process.env.DATABASE_URL || "";
 
 export default defineConfig({
   schema: "./drizzle/schema.ts",
-  out: "./drizzle",
-  dialect: "mysql",
+  out: "./drizzle/migrations",
+  dialect: "postgresql",
   dbCredentials: {
     url: connectionString,
   },
+  casing: "snake_case",
 });
+
+// Note: Using postgres-js driver for better SSL support with Supabase

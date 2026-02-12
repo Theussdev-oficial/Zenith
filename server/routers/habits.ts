@@ -51,6 +51,6 @@ export const habitsRouter = router({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      return await db.logHabitCompletion(ctx.user.id, input);
+      return await db.logHabitCompletion(ctx.user.id, input.habitId, input.date);
     }),
 });

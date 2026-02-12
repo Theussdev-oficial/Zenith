@@ -11,7 +11,8 @@ export const memoriesRouter = router({
     .input(
       z.object({
         title: z.string(),
-        category: z.string(),
+        description: z.string(),
+        type: z.enum(["filme", "música", "livro", "série", "jogo", "lugar", "pessoa", "momento", "outro"]),
         rating: z.number().min(1).max(5),
         date: z.string(),
       })
@@ -25,11 +26,14 @@ export const memoriesRouter = router({
       z.object({
         id: z.number(),
         title: z.string().optional(),
+        description: z.string().optional(),
         rating: z.number().min(1).max(5).optional(),
+        date: z.string().optional(),
       })
     )
     .mutation(async ({ ctx, input }) => {
-      return await db.updateMemory(ctx.user.id, input.id, input);
+      const { id, ...data } = input;
+      return await db.updateMemory(ctx.user.id, id, data);
     }),
 
   delete: protectedProcedure
